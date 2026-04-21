@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Brand Discovery Brief — Nais Kod</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #faf9f7;
+      --surface: #ffffff;
+      --border: #e4e2dd;
+      --border-strong: #ccc9c2;
+      --text: #1a1917;
+      --text-muted: #6b6860;
+      --text-faint: #a09e99;
+      --accent: #1a1917;
+      --radius: 8px;
+      --radius-lg: 12px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 0;
+    }
+
+    .page-wrap {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 0 24px 80px;
+    }
+
+    /* Header */
+    .form-header {
+      padding: 56px 0 40px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 48px;
+    }
+
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-faint);
+      margin-bottom: 14px;
+    }
+
+    .form-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(28px, 5vw, 40px);
+      font-weight: 400;
+      line-height: 1.15;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    .form-subtitle {
+      font-size: 14px;
+      color: var(--text-muted);
+      font-style: italic;
+      margin-bottom: 20px;
+    }
+
+    .form-intro {
+      font-size: 15px;
+      color: var(--text-muted);
+      line-height: 1.7;
+      max-width: 520px;
+    }
+
+    /* Progress */
+    .progress-wrap {
+      margin-top: 28px;
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--text-faint);
+      margin-bottom: 8px;
+    }
+
+    .progress-track {
+      height: 2px;
+      background: var(--border);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--text);
+      border-radius: 2px;
+      width: 0%;
+      transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* Sections */
+    .section-block {
+      margin-bottom: 52px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 24px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-num {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-faint);
+      letter-spacing: 0.1em;
+      font-variant-numeric: tabular-nums;
+      min-width: 22px;
+    }
+
+    .section-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: 20px;
+      font-weight: 400;
+      color: var(--text);
+    }
+
+    /* Fields */
+    .field-group {
+      margin-bottom: 20px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text);
+      margin-bottom: 6px;
+      line-height: 1.45;
+    }
+
+    .field-hint {
+      display: block;
+      font-size: 12px;
+      color: var(--text-faint);
+      margin-bottom: 7px;
+      line-height: 1.5;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    input[type="url"],
+    input[type="date"],
+    textarea,
+    select {
+      width: 100%;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 10px 13px;
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    input:focus, textarea:focus, select:focus {
+      border-color: var(--border-strong);
+      box-shadow: 0 0 0 3px rgba(26,25,23,0.06);
+    }
+
+    input::placeholder, textarea::placeholder {
+      color: var(--text-faint);
+      font-weight: 300;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 88px;
+      line-height: 1.6;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    /* Chips */
+    .chip-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 13px;
+      font-family: 'DM Sans', sans-serif;
+      padding: 7px 14px;
+      border-radius: 100px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.15s;
+    }
+
+    .chip:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+
+    .chip.selected {
+      background: var(--text);
+      color: #faf9f7;
+      border-color: var(--text);
+    }
+
+    .chip-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: currentColor;
+      opacity: 0;
+      transition: opacity 0.15s;
+      flex-shrink: 0;
+    }
+
+    .chip.selected .chip-dot {
+      opacity: 0.7;
+    }
+
+    /* Footer / Submit */
+    .form-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding-top: 28px;
+      border-top: 1px solid var(--border);
+      margin-top: 12px;
+    }
+
+    .footer-note {
+      font-size: 13px;
+      color: var(--text-faint);
+      line-height: 1.55;
+      max-width: 320px;
+    }
+
+    .btn-submit {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      padding: 11px 28px;
+      border-radius: var(--radius);
+      cursor: pointer;
+      border: none;
+      background: var(--text);
+      color: #faf9f7;
+      transition: opacity 0.15s, transform 0.1s;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .btn-submit:hover { opacity: 0.82; }
+    .btn-submit:active { transform: scale(0.98); }
+    .btn-submit:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    /* Success */
+    .success-state {
+      display: none;
+      padding: 80px 0;
+      text-align: center;
+    }
+
+    .success-check {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      border: 1px solid var(--border-strong);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 24px;
+      font-size: 22px;
+    }
+
+    .success-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: 26px;
+      font-weight: 400;
+      margin-bottom: 10px;
+    }
+
+    .success-sub {
+      font-size: 15px;
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
+
+    /* Error message */
+    .error-msg {
+      display: none;
+      font-size: 13px;
+      color: #c0392b;
+      margin-top: 12px;
+      text-align: right;
+    }
+
+    /* Responsive */
+    @media (max-width: 520px) {
+      .two-col { grid-template-columns: 1fr; }
+      .form-footer { flex-direction: column; align-items: flex-start; }
+      .btn-submit { width: 100%; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-wrap">
+
+    <header class="form-header">
+      <p class="eyebrow">Nais Kod · Rebranding & Digital Presence</p>
+      <h1 class="form-title">Brand Discovery Brief</h1>
+      <p class="form-subtitle">Para entender tu marca y construir algo real</p>
+      <p class="form-intro">Hola! 👋 Completá este brief para que podamos desarrollar una propuesta alineada a tus objetivos. Mientras más detalladas sean tus respuestas, mejor será el resultado final.</p>
+      <div class="progress-wrap">
+        <div class="progress-meta">
+          <span id="progress-label">Comenzá cuando quieras</span>
+          <span id="progress-pct">0%</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+      </div>
+    </header>
+
+    <form id="brief-form" action="https://formspree.io/f/xdaywang" method="POST" novalidate>
+
+      <!-- Hidden fields to label chip selections -->
+      <input type="hidden" name="etapa_negocio" id="h-etapa" />
+      <input type="hidden" name="modelo_negocio" id="h-modelo" />
+      <input type="hidden" name="mercado" id="h-mercado" />
+      <input type="hidden" name="elementos_actuales" id="h-elementos" />
+      <input type="hidden" name="plataformas_rrss" id="h-plataformas" />
+      <input type="hidden" name="objetivo_rrss" id="h-obj-rrss" />
+      <input type="hidden" name="entregables" id="h-entregables" />
+      <input type="hidden" name="acompañamiento" id="h-acomp" />
+
+      <!-- 01 -->
+      <div class="section-block">
+        <div class="section-header">
+          <span class="section-num">01</span>
+          <span class="section-title">Información de contacto</span>
+        </div>
+        <div class="two-col">
+          <div class="field-group">
+            <label class="field-label" for="empresa">Empresa / marca</label>
+            <input type="text" id="empresa" name="empresa" placeholder="Nombre de tu empresa" required />
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="contacto">Nombre y cargo</label>
+            <input type="text" id="contacto" name="contacto" placeholder="Tu nombre, tu rol" required />
+          </div>
+        </div>
+        <div class="two-col">
+          <div class="field-group">
+            <label class="field-label" for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="hola@tuempresa.com" required />
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="telefono">Teléfono</label>
+            <input type="tel" id="telefono" name="telefono" placeholder="+56 9 XXXX XXXX" />
+          </div>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="web">Sitio web o redes sociales actuales</label>
+          <input type="text" id="web" name="web_redes_actuales" placeholder="https:// o @tuusuario" />
+        </div>
+      </div>
+
+      <!-- 02 -->
+      <div class="section-block">
+        <div class="section-header">
+          <span class="section-num">02</span>
+          <span class="section-title">Contexto del negocio</span>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="descripcion">Describe brevemente tu empresa, productos o servicios</label>
+          <textarea id="descripcion" name="descripcion_empresa" placeholder="¿Qué hacés? ¿Para quién? ¿Desde cuándo?"></textarea>
+        </div>
+        <div class="field-group">
+          <label class="field-label">Etapa del negocio</label>
+          <div class="chip-group" data-hidden="h-etapa" data-mode="single">
+            <span class="chip" data-val="Inicio"><span class="chip-dot"></span>Inicio</span>
+            <span class="chip" data-val="Crecimiento"><span class="chip-dot"></span>Crecimiento</span>
+            <span class="chip" data-val="Consolidación"><span class="chip-dot"></span>Consolidación</span>
+            <span class="chip" data-val="Reposicionamiento"><span class="chip-dot"></span>Reposicionamiento</span>
+          </div>
+        </div>
+        <div class="field-group">
+          <label class="field-label">Modelo de negocio</label>
+          <div class="chip-group" data-hidden="h-modelo" data-mode="single">
+            <span class="chip" data-val="B2C"><span class="chip-dot"></span>B2C</span>
+            <span class="chip" data-val="B2B"><span class="chip-dot"></span>B2B</span>
+            <span class="chip" data-val="Mixto"><span class="chip-dot"></span>Mixto</span>
+            <span class="chip" data-val="Otro"><span class="chip-dot"></span>Otro</span>
+          </div>
+        </div>
+        <div class="field-group">
+          <label class="field-label">Mercado donde operás</label>
+          <div class="chip-group" data-hidden="h-mercado" data-mode="single">
+            <span class="chip" data-val="Local"><span class="chip-dot"></span>Local</span>
+            <span class="chip" data-val="Nacional"><span class="chip-dot"></span>Nacional</span>
+            <span class="chip" data-val="Internacional"><span class="chip-dot"></span>Internacional</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 03 -->
+      <div class="section-block">
+        <div class="section-header">
+          <span class="section-num">03</span>
+          <span class="section-title">Propósito y posicionamiento</span>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="proposito">¿Cuál es el propósito de tu marca más allá de vender?</label>
+          <textarea id="proposito" name="proposito_marca" placeholder="¿Qué cambio querés generar?"></textarea>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="problema">¿Qué problema real resuelve tu negocio?</label>
+          <textarea id="problema" name="problema_que_resuelve" placeholder="Describí el dolor concreto que atendés"></textarea>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="percepcion">¿Cómo te gustaría que tu marca sea percibida?</label>
+          <textarea id="percepcion" name="percepcion_deseada" placeholder="Tres palabras o una frase que la definan"></textarea>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="personalidad">Si tu marca fuera una persona, ¿cómo sería?</label>
+          <span class="field-hint">Personalidad, forma de hablar, valores...</span>
+          <textarea id="personalidad" name="personalidad_marca" placeholder="Seria pero cercana, irreverente, experta pero accesible..."></textarea>
+        </div>
+      </div>
+
+      <!-- 04 -->
+      <div class="section-block">
+        <div class="section-header">
+          <span class="section-num">04</span>
+          <span class="section-title">Público objetivo</span>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="cliente-ideal">Describe tu cliente ideal</label>
+          <span class="field-hint">Edad, industria, contexto, comportamiento...</span>
+          <textarea id="cliente-ideal" name="cliente_ideal" placeholder="¿Quién es? ¿Qué hace? ¿En qué momento te busca?"></textarea>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="motivacion">¿Qué lo motiva a elegirte?</label>
+          <textarea id="motivacion" name="motivacion_cliente" placeholder="¿Precio, calidad, confianza, velocidad...?"></textarea>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="dudas">¿Qué dudas tiene antes de comprar?</label>
+          <textarea id="dudas" name="dudas_antes_compra" placeholder="¿Qué objeciones o miedos aparecen?"></textarea>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="no-cliente">¿A qué tipo de cliente NO querés atraer?</label>
+          <textarea id="no-cliente" name="cliente_no_deseado" placeholder="Perfil o expectativas que no encajan con tu propuesta"></textarea>
+        </div>
+      </div>
+
+      <!-- 05 -->
+      <div class="section-block">
+        <div class="section-header">
+          <span class="section-num">05</span>
+          <span class="section-title">Competencia</span>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="comp-directa">¿Quiénes son tu competencia directa?</label>
+          <textarea id="comp-directa" name="competencia_directa" placeholder="Nombres, marcas, links si tenés"></textarea>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="comp-indirecta">¿Y la indirecta?</label>
+          <textarea id="comp-indirecta" name="competencia_indirecta" placeholder="Alternativas que usa tu cliente aunque no sean iguales a vos"></textarea>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="comp-bien">¿Qué hacen bien?</label>
+          <textarea id="comp-bien" name="competencia_fortalezas" placeholder="Lo que reconocés en ellos aunque no te guste admitirlo"></textarea>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="diferenciacion">¿Cómo podrías diferenciarte?</label>
+          <textarea id="diferenciacion" name="diferenciacion" placeholder="Tu ventaja real o potencial"></textarea>
+        </div>
+      </div>
+
+      <!-- 06 -->
+      <div class="section-block">
+        <div class="section-header">
+          <span class="section-num">06</span>
+          <span class="section-title">Estado actual de la marca</span>
+        </div>
+        <div class="field-group">
+          <label class="field-label">¿Qué elementos tenés actualmente?</label>
+          <div class="chip-group" data-hidden="h-elementos" data-mode="multi">
+            <span class="chip" data-val="Logo"><span class="chip-dot"></span>Logo</span>
+            <span class="chip" data-val="Paleta de colores"><span class="chip-dot"></span>Paleta de colores</span>
+            <span class="chip" data-val="Tipografía"><span class="chip-dot"></span>Tipografía</span>
+            <span class="chip" data-val="Redes sociales"><span class="chip-dot"></span>Redes sociales</span>
+            <span class="chip" data-val="Sitio web"><span class="chip-dot"></span>Sitio web</span>
+            <span class="chip" data-val="Materiales impresos"><span class="chip-dot"></span>Materiales impresos</span>
+            <span class="chip" data-val="Nada aún"><span class="chip-dot"></span>Nada aún</span>
+          </div>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="funciona-bien">¿Qué funciona bien hoy?</label>
+          <textarea id="funciona-bien" name="que_funciona_bien" placeholder="Aunque sea algo pequeño"></textarea>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="no-funciona">¿Qué no funciona?</label>
+          <textarea id="no-funciona" name="que_no_funciona" placeholder="Lo que sentís que falla o no representa bien tu marca"></textarea>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="mantener">¿Hay algo que deba mantenerse sí o sí?</label>
+          <textarea id="mantener" name="debe_mantenerse" placeholder="Colores, elementos, nombre, valores inamovibles..."></textarea>
+        </div>
+      </div>
+
+      <!-- 07 -->
+      <div class="section-block">
+        <div class="section-header">
+          <span class="section-num">07</span>
+          <span class="section-title">Objetivos del proyecto</span>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="obj-principal">¿Cuál es el objetivo principal del rebranding?</label>
+          <textarea id="obj-principal" name="objetivo_principal_rebranding" placeholder="¿Qué tiene que pasar para que esto sea un éxito?"></textarea>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="exito">¿Cómo medirías el éxito?</label>
+          <textarea id="exito" name="como_medir_exito" placeholder="Métricas, sensaciones, resultados esperados..."></textarea>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="obj-comerciales">¿Hay objetivos comerciales específicos?</label>
+          <textarea id="obj-comerciales" name="objetivos_comerciales" placeholder="Ventas, leads, expansión, lanzamiento de producto..."></textarea>
+        </div>
+      </div>
+
+      <!-- 08 -->
+      <div class="section-block">
+        <div class="section-header">
+          <span class="section-num">08</span>
+          <span class="section-title">Dirección creativa</span>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="transmitir">¿Qué debería transmitir la marca?</label>
+          <textarea id="transmitir" name="que_transmitir" placeholder="Confianza, innovación, calidez, exclusividad..."></textarea>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="estilo">¿Qué estilo visual te gusta?</label>
+          <span class="field-hint">Podés mencionar marcas, movimientos estéticos o sensaciones</span>
+          <textarea id="estilo" name="estilo_visual" placeholder="Minimalista, bold, editorial, retro, artesanal..."></textarea>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="referencias">Referencias (links o marcas que admires)</label>
+          <textarea id="referencias" name="referencias_creativas" placeholder="No tienen que ser del mismo rubro, solo que te gusten visualmente"></textarea>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="no-quiero">¿Qué NO te gustaría ver en la nueva identidad?</label>
+          <textarea id="no-quiero" name="que_no_quiero" placeholder="Estilos, colores, recursos visuales que quieras evitar"></textarea>
+        </div>
+      </div>
+
+      <!-- 09 -->
+      <div class="section-block">
+        <div class="section-header">
+          <span class="section-num">09</span>
+          <span class="section-title">Redes sociales</span>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="rol-rrss">¿Qué rol cumplen hoy en tu negocio?</label>
+          <textarea id="rol-rrss" name="rol_rrss_hoy" placeholder="¿Son una fuente real de clientes, imagen, comunidad...?"></textarea>
+        </div>
+        <div class="field-group">
+          <label class="field-label">Plataformas que usás</label>
+          <div class="chip-group" data-hidden="h-plataformas" data-mode="multi">
+            <span class="chip" data-val="Instagram"><span class="chip-dot"></span>Instagram</span>
+            <span class="chip" data-val="LinkedIn"><span class="chip-dot"></span>LinkedIn</span>
+            <span class="chip" data-val="TikTok"><span class="chip-dot"></span>TikTok</span>
+            <span class="chip" data-val="Facebook"><span class="chip-dot"></span>Facebook</span>
+            <span class="chip" data-val="YouTube"><span class="chip-dot"></span>YouTube</span>
+            <span class="chip" data-val="X / Twitter"><span class="chip-dot"></span>X / Twitter</span>
+            <span class="chip" data-val="Ninguna aún"><span class="chip-dot"></span>Ninguna aún</span>
+          </div>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="contenido-bien">¿Qué contenido ha funcionado mejor?</label>
+          <textarea id="contenido-bien" name="contenido_que_funciono" placeholder="Tipo de post, formato, tema..."></textarea>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="contenido-nuevo">¿Qué te gustaría empezar a hacer?</label>
+          <textarea id="contenido-nuevo" name="contenido_nuevo_ideas" placeholder="Ideas, formatos o hábitos de contenido nuevos"></textarea>
+        </div>
+        <div class="field-group">
+          <label class="field-label">Objetivo principal en redes</label>
+          <div class="chip-group" data-hidden="h-obj-rrss" data-mode="single">
+            <span class="chip" data-val="Ventas"><span class="chip-dot"></span>Ventas</span>
+            <span class="chip" data-val="Posicionamiento"><span class="chip-dot"></span>Posicionamiento</span>
+            <span class="chip" data-val="Comunidad"><span class="chip-dot"></span>Comunidad</span>
+            <span class="chip" data-val="Referidos"><span class="chip-dot"></span>Referidos</span>
+            <span class="chip" data-val="Otro"><span class="chip-dot"></span>Otro</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 10 -->
+      <div class="section-block">
+        <div class="section-header">
+          <span class="section-num">10</span>
+          <span class="section-title">Alcance del proyecto</span>
+        </div>
+        <div class="field-group">
+          <label class="field-label">¿Qué entregables esperás?</label>
+          <div class="chip-group" data-hidden="h-entregables" data-mode="multi">
+            <span class="chip" data-val="Identidad visual"><span class="chip-dot"></span>Identidad visual</span>
+            <span class="chip" data-val="Naming"><span class="chip-dot"></span>Naming</span>
+            <span class="chip" data-val="Sitio web"><span class="chip-dot"></span>Sitio web</span>
+            <span class="chip" data-val="Landing page"><span class="chip-dot"></span>Landing page</span>
+            <span class="chip" data-val="Estrategia de contenido"><span class="chip-dot"></span>Estrategia de contenido</span>
+            <span class="chip" data-val="Manual de marca"><span class="chip-dot"></span>Manual de marca</span>
+            <span class="chip" data-val="Templates RRSS"><span class="chip-dot"></span>Templates RRSS</span>
+          </div>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="implementacion">¿Quién implementará internamente?</label>
+          <textarea id="implementacion" name="quien_implementa" placeholder="¿Hay un equipo, una persona, o necesitan que lo hagamos nosotros?"></textarea>
+        </div>
+        <div class="field-group">
+          <label class="field-label">¿Necesitás acompañamiento después del proyecto?</label>
+          <div class="chip-group" data-hidden="h-acomp" data-mode="single">
+            <span class="chip" data-val="Sí, definitivamente"><span class="chip-dot"></span>Sí, definitivamente</span>
+            <span class="chip" data-val="Quizás"><span class="chip-dot"></span>Quizás</span>
+            <span class="chip" data-val="No por ahora"><span class="chip-dot"></span>No por ahora</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 11 -->
+      <div class="section-block">
+        <div class="section-header">
+          <span class="section-num">11</span>
+          <span class="section-title">Tiempos</span>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="deadline">¿Hay una fecha clave o deadline?</label>
+          <input type="text" id="deadline" name="fecha_deadline" placeholder="Lanzamiento, evento, inicio estimado..." />
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="hitos">¿Hitos importantes?</label>
+          <textarea id="hitos" name="hitos_importantes" placeholder="Presentación a inversores, lanzamiento de producto, temporada alta..."></textarea>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="extra">¿Algo más que debamos saber?</label>
+          <textarea id="extra" name="informacion_adicional" placeholder="Todo lo que no entrara en las preguntas anteriores"></textarea>
+        </div>
+      </div>
+
+      <div class="form-footer">
+        <p class="footer-note">Gracias por tomarte el tiempo 🙌 Con esto podremos definir una dirección clara para tu marca.</p>
+        <button type="submit" class="btn-submit" id="submit-btn">Enviar brief →</button>
+      </div>
+      <p class="error-msg" id="error-msg">Hubo un error al enviar. Intentá de nuevo o escribinos directamente.</p>
+
+    </form>
+
+    <div class="success-state" id="success-state">
+      <div class="success-check">✓</div>
+      <h2 class="success-title">¡Brief recibido!</h2>
+      <p class="success-sub">Gracias por completarlo con tanto detalle.<br>Estaremos en contacto a la brevedad para comenzar a trabajar en tu propuesta.</p>
+    </div>
+
+  </div>
+
+  <script>
+    // Chip interaction
+    document.querySelectorAll('.chip-group').forEach(group => {
+      const mode = group.dataset.mode;
+      const hiddenId = group.dataset.hidden;
+
+      group.querySelectorAll('.chip').forEach(chip => {
+        chip.addEventListener('click', () => {
+          if (mode === 'single') {
+            group.querySelectorAll('.chip').forEach(c => c.classList.remove('selected'));
+            chip.classList.add('selected');
+          } else {
+            chip.classList.toggle('selected');
+          }
+          // Update hidden field
+          if (hiddenId) {
+            const selected = [...group.querySelectorAll('.chip.selected')].map(c => c.dataset.val);
+            document.getElementById(hiddenId).value = selected.join(', ');
+          }
+          updateProgress();
+        });
+      });
+    });
+
+    // Progress tracking
+    function updateProgress() {
+      const textFields = document.querySelectorAll('input[type="text"], input[type="email"], input[type="tel"], textarea');
+      const chipGroups = document.querySelectorAll('.chip-group');
+      let total = textFields.length + chipGroups.length;
+      let filled = 0;
+
+      textFields.forEach(f => { if (f.value.trim().length > 2) filled++; });
+      chipGroups.forEach(g => { if (g.querySelector('.chip.selected')) filled++; });
+
+      const pct = Math.round((filled / total) * 100);
+      document.getElementById('progress-fill').style.width = pct + '%';
+      document.getElementById('progress-pct').textContent = pct + '%';
+      document.getElementById('progress-label').textContent = pct === 0 ? 'Comenzá cuando quieras' : pct === 100 ? 'Todo completo' : 'Completando...';
+    }
+
+    document.querySelectorAll('input, textarea').forEach(el => {
+      el.addEventListener('input', updateProgress);
+    });
+
+    // Form submission
+    const form = document.getElementById('brief-form');
+    const submitBtn = document.getElementById('submit-btn');
+    const errorMsg = document.getElementById('error-msg');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Enviando...';
+      errorMsg.style.display = 'none';
+
+      const data = new FormData(form);
+
+      try {
+        const res = await fetch(form.action, {
+          method: 'POST',
+          body: data,
+          headers: { 'Accept': 'application/json' }
+        });
+
+        if (res.ok) {
+          form.style.display = 'none';
+          document.getElementById('success-state').style.display = 'block';
+          document.getElementById('progress-fill').style.width = '100%';
+          document.getElementById('progress-pct').textContent = '100%';
+          document.getElementById('progress-label').textContent = 'Enviado';
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        } else {
+          throw new Error('Error en el envío');
+        }
+      } catch {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Enviar brief →';
+        errorMsg.style.display = 'block';
+      }
+    });
+  </script>
+</body>
+</html>
